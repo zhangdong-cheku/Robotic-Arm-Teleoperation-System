@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.2.0] - 2026-12-18
+
+### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade
+- **代码优化**：新增生产级遥操作安全守护与数据录制中继库 [`software/teleop_relay.py`](./software/teleop_relay.py)：内置单调序列号去重（拒绝乱序/重放旧帧）、`250 ms` 心跳看门狗自动急停（`WATCHDOG_ESTOP`）、逐帧最大步进速率限制（`max_step_deg` 防网络抖动引起的机械臂猛甩）、关节硬限位保护与 `JSONL` 模仿学习轨迹录制器。
+- **代码优化**：新增 2 项 `pytest` 单元测试 [`tests/test_teleop_relay.py`](./tests/test_teleop_relay.py) 覆盖速率限幅、乱序拦截、250 ms 断连急停与 JSONL 轨迹落盘。
+- **设计优化**：新增兼容 `AISCAD` 的参数化模型 `cad/parametric/teleop_console_dock.scad` 与工程设计优化报告 `docs/DESIGN_OPTIMIZATION.md`。
+- **中英文系统说明与全套方案**：新增 `docs/SYSTEM_SPEC_ZH.md`、`docs/SYSTEM_SPEC_EN.md`、`docs/FULL_SOLUTION_ZH.md`、`docs/FULL_SOLUTION_EN.md` 及机读 `bom/BOM.csv`。
+
 ## [v1.1.0] - 2026-12-18
 
 ### 整理与升级 / Repository Upgrade & Standardization

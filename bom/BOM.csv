@@ -1,0 +1,5 @@
+﻿类别,名称,规格型号,数量,参考单价(CNY),备注
+主手系统,Embodied_Learning_Operator (ELO),4路 AS5600 主手,1套,120,见 ELO 仓库
+受控执行端,6-DOF_Articulated_Robot_ArmV1 + 末端,受控机械臂,1套,1400,见六轴机械臂仓库
+操控台,3D 打印桌面底座 + 22mm 急停开关,1NC+1NO 自锁蘑菇头,1套,35,cad/parametric/teleop_console_dock.scad
+视觉回传,低延迟 USB / ESP32-S3-CAM 摄像头,腕部+全局双视角,2,90,远程操作深度感知

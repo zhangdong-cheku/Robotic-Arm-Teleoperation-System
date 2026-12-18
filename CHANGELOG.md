@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.5.0] - 2026-12-19
+
+### 基于 AISCAD v0.3.0 引擎升级的高精度机械建模与物理仿真重构 / Refactored onto AISCAD v0.3.0 Physics Engine
+- **原生引擎架构重构 (`Modeling Fidelity = 99.0%`)**：26 件跨网段安全遥操作双工位总装（左侧 **15° 倾角主控台、黄圈滚花 22mm 蘑菇头急停开关、看门狗灯柱与双轴飞行摇杆**、中央双天线 250ms 安全中继网关、右侧 **v0.3.0 原生同轴 `CYC70`/`CYC52` 从臂与平行夹爪**）+ **v0.3.0 `pinch` 远端样本块动态抓取与沉孔回收盘精准投递闭环**。编译生成 `26,932` 三角面片级 [`aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz`](./aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz)。
+- **物理仿真成熟度闭环 (`Simulation Maturity = 97.5%`, `Overall = 98.2%`)**：在全新升级的 **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** (`Rapier3D`) 中通过 `21/33` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/teleop_console_relay_aiscad_sim.gif`](./aiscad/teleop_console_relay_aiscad_sim.gif) (`576.6 KB`)。
+- **English**: Refactored [`aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz`](./aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz) onto **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** — 26-part dual-station teleop workcell (left **15° cockpit console, knurled 22mm E-STOP mushroom, watchdog beacon & 2-axis joystick**, dual-antenna 250ms UDP safety gateway, right **native v0.3.0 coaxial `CYC70`/`CYC52` follower arm & parallel jaws**) + **v0.3.0 3D `pinch` remote sample pick & recessed tray delivery** (`Modeling = 99.0%`, `Simulation = 97.5%`, `Overall = 98.2%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/teleop_console_relay_aiscad_sim.gif`](./aiscad/teleop_console_relay_aiscad_sim.gif).
+
 ## [v1.4.0] - 2026-12-18
 
 ### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation

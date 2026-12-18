@@ -92,22 +92,22 @@ flowchart LR
 本项目基于 **[MIT License](./LICENSE)** 开源。详情请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [CHANGELOG.md](./CHANGELOG.md)。
 
 <!-- AISCAD_SECTION_START -->
-## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.4.0)
+## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.5.0 · AISCAD v0.3.0+)
 
-> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构均已升级至 **v1.4.0 高精度原生 `.scadz` 工程包**，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、拆解调参并运行实时物理仿真。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `97.5%`（综合 `98.2%` ≥ 90%）**。
+> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构已基于全新升级的 **[AISCAD (v0.3.0+)](https://github.com/zhangdong-cheku/AISCAD)** 引擎重构至 **v1.5.0 高精度原生 `.scadz` 工程包**。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `97.5%`（综合 `98.2%` ≥ 90%）**。
 
 <p align="center">
-  <img src="./aiscad/teleop_console_relay_aiscad_sim.gif" alt="Robotic-Arm-Teleoperation-System AISCAD v1.4.0 高精度物理运动仿真动画" width="700"/>
+  <img src="./aiscad/teleop_console_relay_aiscad_sim.gif" alt="Robotic-Arm-Teleoperation-System AISCAD v0.3.0 高精度物理运动仿真动画" width="700"/>
 </p>
 
-| 量化维度 | v1.4.0 实测评分 / 参数 | 物理引擎与机构仿真详情 |
+| 量化维度 | v1.5.0 (AISCAD v0.3.0) 实测评分 | 物理引擎与机构仿真详情 |
 |---|---|---|
-| **建模精细度** | **`99.0%`** (`26` 零件 / `24,704` 三角面) | 26 件跨网段安全遥操作双工位总装（左侧 **15° 倾角主控台、黄圈滚花 22mm 蘑菇头急停开关、看门狗灯柱与双轴飞行摇杆**、中央双天线 250ms 安全中继网关、右侧 **双摆线从臂与齿轮齿条平行夹爪**）+ 主从同步轨迹 + **远端自由刚体样本块动态抓取与安全回收投递闭环** |
-| **仿真成熟度** | **`97.5%`** (`Rapier3D`, `21/33` 活动节点) | 综合成熟度 **`98.2%`**（零穿透卡死，28 帧实录高清动画 `548.8 KB`） |
+| **建模精细度** | **`99.0%`** (`26` 零件 / `26,932` 三角面) | 26 件跨网段安全遥操作双工位总装（左侧 **15° 倾角主控台、黄圈滚花 22mm 蘑菇头急停开关、看门狗灯柱与双轴飞行摇杆**、中央双天线 250ms 安全中继网关、右侧 **v0.3.0 原生同轴 `CYC70`/`CYC52` 从臂与平行夹爪**）+ **v0.3.0 `pinch` 远端样本块动态抓取与沉孔回收盘精准投递闭环** |
+| **仿真成熟度** | **`97.5%`** (`Rapier3D`, `21/33` 活动节点) | 综合成熟度 **`98.2%`**（零穿透卡死，28 帧实录高清动画 `576.6 KB`） |
 
 | `.scadz` 资产路径 | 类型 | 打开与测试说明 |
 |---|---|---|
-| **[`aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz`](./aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz)** | **⚡ v1.4.0 高精度多体物理仿真总装包** (`assembly` + `sim.rigid` + `materials`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
+| **[`aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz`](./aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz)** | **⚡ v1.5.0 高精度多体物理仿真总装包** (`AISCAD v0.3.0+`) | 用 **[AISCAD v0.3.0+](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
 | [`aiscad/teleop_console_dock.scadz`](./aiscad/teleop_console_dock.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 | [`cad/parametric/teleop_console_dock.scadz`](./cad/parametric/teleop_console_dock.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 

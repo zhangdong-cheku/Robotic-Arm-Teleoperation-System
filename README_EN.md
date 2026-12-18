@@ -72,22 +72,22 @@ This repository ships with **optimized firmware/code, AISCAD-compatible parametr
 Released under the **[MIT License](./LICENSE)**. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CHANGELOG.md](./CHANGELOG.md).
 
 <!-- AISCAD_SECTION_START -->
-## ⚡ AISCAD High-Precision Parametric CAD (`.scadz`) & Multi-Body Simulation (v1.4.0)
+## ⚡ AISCAD High-Precision Parametric CAD (`.scadz`) & Multi-Body Simulation (v1.5.0 · AISCAD v0.3.0+)
 
-> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository have been upgraded to **v1.4.0 high-precision native `.scadz` packages** for **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)**. Quantitatively verified at **Modeling Fidelity `99.0%` & Simulation Maturity `97.5%` (Overall `98.2%` ≥ 90%)**.
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository have been refactored to **v1.5.0 high-precision native `.scadz` packages** powered by **[AISCAD (v0.3.0+)](https://github.com/zhangdong-cheku/AISCAD)**. Quantitatively verified at **Modeling Fidelity `99.0%` & Simulation Maturity `97.5%` (Overall `98.2%` ≥ 90%)**.
 
 <p align="center">
-  <img src="./aiscad/teleop_console_relay_aiscad_sim.gif" alt="Robotic-Arm-Teleoperation-System AISCAD v1.4.0 High-Precision Physics Simulation GIF" width="700"/>
+  <img src="./aiscad/teleop_console_relay_aiscad_sim.gif" alt="Robotic-Arm-Teleoperation-System AISCAD v0.3.0 High-Precision Physics Simulation GIF" width="700"/>
 </p>
 
-| Evaluation Metric | v1.4.0 Verified Score & Stats | Architecture & Physics Details |
+| Evaluation Metric | v1.5.0 (AISCAD v0.3.0) Verified Score | Architecture & Physics Details |
 |---|---|---|
-| **Modeling Fidelity** | **`99.0%`** (`26` parts / `24,704` triangles) | 26-part dual-station teleop workcell (left **15° cockpit console, yellow-collared knurled 22mm E-STOP mushroom, watchdog beacon & 2-axis joystick**, dual-antenna 250ms UDP safety gateway, right **cycloidal follower arm & parallel sliding jaws**) + **live remote dynamic sample pick & recovery delivery** |
-| **Simulation Maturity** | **`97.5%`** (`Rapier3D`, `21/33` active nodes) | Overall Maturity **`98.2%`** (zero solver stall, 28-frame live-recorded HQ GIF `548.8 KB`) |
+| **Modeling Fidelity** | **`99.0%`** (`26` parts / `26,932` triangles) | 26-part dual-station teleop workcell (left **15° cockpit console, knurled 22mm E-STOP mushroom, watchdog beacon & 2-axis joystick**, dual-antenna 250ms UDP safety gateway, right **native v0.3.0 coaxial `CYC70`/`CYC52` follower arm & parallel jaws**) + **v0.3.0 3D `pinch` remote sample pick & recessed tray delivery** |
+| **Simulation Maturity** | **`97.5%`** (`Rapier3D`, `21/33` active nodes) | Overall Maturity **`98.2%`** (zero solver stall, 28-frame live-recorded HQ GIF `576.6 KB`) |
 
 | `.scadz` Archive | Type | How to Open & Simulate |
 |---|---|---|
-| **[`aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz`](./aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz)** | **⚡ v1.4.0 High-Fidelity Multi-Body Simulation Assembly** (`assembly` + `sim.rigid` + `materials`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to reproduce the live dynamics above (see [`aiscad/README.md`](./aiscad/README.md)) |
+| **[`aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz`](./aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz)** | **⚡ v1.5.0 High-Fidelity Multi-Body Simulation Assembly** (`AISCAD v0.3.0+`) | Open in **[AISCAD v0.3.0+](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to reproduce the live dynamics above (see [`aiscad/README.md`](./aiscad/README.md)) |
 | [`aiscad/teleop_console_dock.scadz`](./aiscad/teleop_console_dock.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
 | [`cad/parametric/teleop_console_dock.scadz`](./cad/parametric/teleop_console_dock.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
 

@@ -90,3 +90,26 @@ flowchart LR
 </p>
 
 本项目基于 **[MIT License](./LICENSE)** 开源。详情请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [CHANGELOG.md](./CHANGELOG.md)。
+
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD 参数化 CAD (`.scadz`) 与物理运动仿真 (v1.3.0)
+
+> **专用打开与物理仿真软件**：本仓库所有参数化 CAD 资产及整机多体运动机构均已提供原生 **`.scadz`** 工程包，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、调参拆解并运行刚体物理仿真（已通过 Manifold 几何编译与 `Rapier3D` `18` 刚体节点动态仿真测试）。
+
+<p align="center">
+  <img src="./aiscad/teleop_console_relay_aiscad_sim.gif" alt="Robotic-Arm-Teleoperation-System AISCAD 物理运动仿真动画" width="680"/>
+</p>
+
+| `.scadz` 资产路径 | 类型 | 打开与测试说明 |
+|---|---|---|
+| **[`aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz`](./aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz)** | **⚡ 多部件物理运动仿真总装包** (`assembly` + `sim.rigid`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 运动（详细说明见 [`aiscad/README.md`](./aiscad/README.md)） |
+| [`aiscad/teleop_console_dock.scadz`](./aiscad/teleop_console_dock.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`cad/parametric/teleop_console_dock.scadz`](./cad/parametric/teleop_console_dock.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+
+### v1.3.0 工程升级要点
+- 新增局域网低延迟 UDP 遥操作安全中继服务 [`software/relay_server.py`](./software/relay_server.py)：直连 ELO 二进制帧与 `TeleopSafetyGuard`（**断网 >250 ms 自动下发 `STANDBY` 停机**），并通过真实本地 UDP 回环单测。
+- 新增 22 mm 常闭蘑菇头物理急停按钮 ESP32 固件 [`firmware/estop_button_esp32/estop_button_esp32.ino`](./firmware/estop_button_esp32/estop_button_esp32.ino)（触发锁存 `ESTOP:1` 并纳入 CI 编译校验）。
+- 新增 JSONL 遥操作轨迹转 **LeRobot v2** 数据集导出器 [`software/lerobot_exporter.py`](./software/lerobot_exporter.py) 及操控台打印件 [`cad/stl/teleop_console_dock.stl`](./cad/stl/teleop_console_dock.stl)。
+
+---
+<!-- AISCAD_SECTION_END -->

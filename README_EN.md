@@ -70,3 +70,26 @@ This repository ships with **optimized firmware/code, AISCAD-compatible parametr
 </p>
 
 Released under the **[MIT License](./LICENSE)**. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CHANGELOG.md](./CHANGELOG.md).
+
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD Parametric CAD (`.scadz`) & Physics Simulation (v1.3.0)
+
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository include native **`.scadz`** archives designed to be opened, customized, and simulated in **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** (verified with Manifold CSG compilation and `Rapier3D` `18`-node rigid-body dynamics).
+
+<p align="center">
+  <img src="./aiscad/teleop_console_relay_aiscad_sim.gif" alt="Robotic-Arm-Teleoperation-System AISCAD Physics Simulation GIF" width="680"/>
+</p>
+
+| `.scadz` Archive | Type | How to Open & Simulate |
+|---|---|---|
+| **[`aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz`](./aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz)** | **⚡ Multi-Body Physics Simulation Assembly** (`assembly` + `sim.rigid`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to run live dynamics (see [`aiscad/README.md`](./aiscad/README.md)) |
+| [`aiscad/teleop_console_dock.scadz`](./aiscad/teleop_console_dock.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`cad/parametric/teleop_console_dock.scadz`](./cad/parametric/teleop_console_dock.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+
+### v1.3.0 Engineering Highlights
+- Implemented LAN UDP teleoperation relay server [`software/relay_server.py`](./software/relay_server.py) with live ELO binary framing, 250 ms network-loss `STANDBY` watchdog, and real localhost UDP loopback tests.
+- Added physical 22 mm NC mushroom E-STOP ESP32 firmware [`firmware/estop_button_esp32/estop_button_esp32.ino`](./firmware/estop_button_esp32/estop_button_esp32.ino) with `arduino-cli` CI.
+- Added **LeRobot v2** dataset exporter [`software/lerobot_exporter.py`](./software/lerobot_exporter.py) and printable [`cad/stl/teleop_console_dock.stl`](./cad/stl/teleop_console_dock.stl).
+
+---
+<!-- AISCAD_SECTION_END -->

@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.3.0] - 2026-12-18
+
+### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
+- **AISCAD 原生 `.scadz` 与物理仿真 GIF**：为全部参数化 CAD 资产添加 `.scadz` 工程包，并构建多部件刚体物理仿真总装 [`aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz`](./aiscad/Teleop_Console_Relay_AISCAD_Sim.scadz)，在 AISCAD Studio 0.2.1 (`Rapier3D`) 实测通过并录制动态仿真 [`aiscad/teleop_console_relay_aiscad_sim.gif`](./aiscad/teleop_console_relay_aiscad_sim.gif)。
+- 新增局域网低延迟 UDP 遥操作安全中继服务 [`software/relay_server.py`](./software/relay_server.py)：直连 ELO 二进制帧与 `TeleopSafetyGuard`（**断网 >250 ms 自动下发 `STANDBY` 停机**），并通过真实本地 UDP 回环单测。
+- 新增 22 mm 常闭蘑菇头物理急停按钮 ESP32 固件 [`firmware/estop_button_esp32/estop_button_esp32.ino`](./firmware/estop_button_esp32/estop_button_esp32.ino)（触发锁存 `ESTOP:1` 并纳入 CI 编译校验）。
+- 新增 JSONL 遥操作轨迹转 **LeRobot v2** 数据集导出器 [`software/lerobot_exporter.py`](./software/lerobot_exporter.py) 及操控台打印件 [`cad/stl/teleop_console_dock.stl`](./cad/stl/teleop_console_dock.stl)。
+
 ## [v1.2.0] - 2026-12-18
 
 ### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade
